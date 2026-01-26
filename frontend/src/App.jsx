@@ -7,6 +7,7 @@ import OfficerDashboard from "./pages/OfficerDashboard";
 import AdminDashboard from "./pages/AdminDashboard";
 import CreateComplaint from "./pages/CreateComplaint";
 import ComplaintDetails from "./pages/ComplaintDetails";
+import HomePublic from "./pages/HomePublic";
 
 export default function App() {
   return (
@@ -14,6 +15,7 @@ export default function App() {
       <Navbar />
       <Routes>
         <Route path="/" element={<CitizenDashboard />} />
+        <Route path="/" element={<HomePublic />} />
         <Route path="/create" element={<CreateComplaint />} />
         <Route path="/complaint/:id" element={<ComplaintDetails />} />
 

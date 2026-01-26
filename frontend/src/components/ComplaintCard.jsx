@@ -4,17 +4,22 @@ export default function ComplaintCard({ c }) {
   return (
     <Link
       to={`/complaint/${c._id}`}
-      className="bg-white rounded-xl shadow p-4 hover:scale-[1.01] transition"
+      className="group rounded-2xl bg-white/5 border border-white/10 p-5 hover:bg-white/10 transition text-white"
     >
-      <h3 className="font-bold text-lg">{c.title}</h3>
-      <p className="text-gray-600 text-sm">{c.description.slice(0, 80)}...</p>
+      <h3 className="font-bold text-lg group-hover:text-white">
+        {c.title}
+      </h3>
 
-      <div className="mt-2 flex justify-between items-center">
-        <span className="text-xs bg-blue-100 text-blue-600 px-2 py-1 rounded">
+      <p className="text-sm text-white/70 mt-2">
+        {c.description.slice(0, 90)}...
+      </p>
+
+      <div className="mt-4 flex justify-between items-center">
+        <span className="text-xs px-3 py-1 rounded-full bg-white/10 border border-white/10">
           {c.category}
         </span>
 
-        <span className="text-xs bg-green-100 text-green-700 px-2 py-1 rounded">
+        <span className="text-xs px-3 py-1 rounded-full bg-green-500/20 border border-green-400/20 text-green-200">
           {c.status}
         </span>
       </div>

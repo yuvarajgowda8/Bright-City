@@ -28,9 +28,9 @@ export default function Login() {
       login(res.data);
       alert("✅ Login Successful!");
 
-      if (res.data.role === "admin") navigate("/admin");
-      else if (res.data.role === "officer") navigate("/officer");
-      else navigate("/");
+     if (res.data.role === "admin") navigate("/admin");
+     else if (res.data.role === "officer") navigate("/officer");
+     else navigate("/");
     } catch (err) {
       console.log("LOGIN ERROR:", err.response?.data || err.message);
       alert(err.response?.data?.message || "❌ Login failed");
@@ -40,6 +40,7 @@ export default function Login() {
   };
 
   return (
+     <div className="min-h-screen bg-[#070b16] flex items-center justify-upper px-4">
     <div className="max-w-md mx-auto mt-10 bg-white p-6 shadow rounded-xl">
       <h2 className="text-xl font-bold mb-4">Login</h2>
 
@@ -66,6 +67,7 @@ export default function Login() {
           {loading ? "Logging in..." : "Login"}
         </button>
       </form>
+    </div>
     </div>
   );
 }

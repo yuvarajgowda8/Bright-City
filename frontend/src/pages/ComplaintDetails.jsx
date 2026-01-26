@@ -168,14 +168,22 @@ export default function ComplaintDetails() {
         )}
 
         {/* ✅ Citizen Verify Solved */}
-        {user.role === "citizen" && isOwner && complaint.status === "resolved" && (
-          <button
-            onClick={verifySolved}
-            className="bg-green-600 text-white px-4 py-2 rounded"
-          >
-            ✅ Verify as Solved
-          </button>
-        )}
+        {user.role === "user" && isOwner && complaint.status !== "resolved" && (
+  <button
+    onClick={async () => {
+      await api.put(
+        `/complaints/${id}/user-resolve`,
+        {},
+        { headers: { Authorization: `Bearer ${user.token}` } }
+      );
+      alert("✅ Marked as Resolved!");
+      fetchComplaint();
+    }}
+    className="bg-green-600 text-white px-4 py-2 rounded"
+  >
+    ✅ Mark as Resolved
+  </button>
+)}
 
         {/* ✅ Back Button */}
         <div className="mt-6">

@@ -4,36 +4,31 @@ import bcrypt from "bcryptjs";
 const userSchema = new mongoose.Schema(
   {
     name: { type: String, required: true },
-
     email: { type: String, required: true, unique: true },
-
     password: { type: String, required: true },
 
     role: {
       type: String,
-      enum: ["citizen", "officer", "admin"],
-      default: "citizen"
+      enum: ["user", "officer", "admin"],
+      default: "user"
     },
 
     department: {
       type: String,
-      enum: ["streetlight", "waste", "pothole", "water", "general"],
-      default: "general"
+      enum: ["streetlight", "waste", "pothole", "water"],
+      default: "streetlight"
     }
   },
   { timestamps: true }
 );
 
-// ✅ FIXED pre-save hook (no next issues)
 userSchema.pre("save", async function () {
   if (!this.isModified("password")) return;
   this.password = await bcrypt.hash(this.password, 10);
 });
 
-// ✅ Password compare method
 userSchema.methods.matchPassword = async function (enteredPassword) {
   return await bcrypt.compare(enteredPassword, this.password);
 };
 
-const User = mongoose.model("User", userSchema);
-export default User;
+export default mongoose.model("User", userSchema);
